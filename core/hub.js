@@ -279,8 +279,11 @@
     const typeCls = isExtra ? 'is-extra' : 'is-egel';
 
     const innerHtml = `
-      <span class="hub-sub-spine" aria-hidden="true"></span>
-      <div class="hub-sub-content">
+      <div class="hub-sub-spine" aria-hidden="true">
+        <span class="hub-spine-slot"></span>
+        <span class="hub-spine-label">${escapeHtml(sub.initials)}·${pad2(idx + 1)}</span>
+      </div>
+      <div class="hub-sub-panel">
         <div class="hub-sub-bar">
           <span class="hub-sub-code">${escapeHtml(slotCode)} // ${escapeHtml(area.code)}</span>
           <div class="hub-sub-bar-right">
