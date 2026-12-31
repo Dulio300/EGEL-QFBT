@@ -250,17 +250,17 @@
             <span>VISTA: <span id="hubStatusTab" class="coral-text" style="font-weight:700;">RESUMEN GENERAL</span></span>
           </div>
 
-          <div class="hud-status-right" style="gap:0.6rem;">
-            <label class="hub-search-wrap" aria-label="Buscar materia">
-              <span class="accent-text">⌕</span>
-              <input type="search" id="hubSearch" class="hub-search-input" placeholder="Buscar materia..." value="${escapeHtml(state.search)}" />
-            </label>
-
+          <div class="hud-status-right hub-controls-right">
             <div class="lab-toolbar" role="group" aria-label="Filtrar alcance de materias">
               <button type="button" class="hud-btn hud-btn-sm" data-scope="ALL">TODAS</button>
               <button type="button" class="hud-btn hud-btn-sm" data-scope="egel">SOLO EGEL</button>
               <button type="button" class="hud-btn hud-btn-sm" data-scope="extra">CONTENIDO EXTRA</button>
             </div>
+
+            <label class="hub-search-wrap" aria-label="Buscar materia">
+              <span class="accent-text">⌕</span>
+              <input type="search" id="hubSearch" class="hub-search-input" placeholder="Buscar materia..." value="${escapeHtml(state.search)}" />
+            </label>
           </div>
         </div>
 

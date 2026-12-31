@@ -2522,12 +2522,19 @@ sup.ref.is-active {
   font-size: 0.74rem;
 }
 
+.hub-controls-right {
+  margin-left: auto;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
 .hub-search-wrap {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  flex: 1 1 240px;
-  max-width: 360px;
+  flex: 0 1 230px;
+  width: 230px;
+  max-width: 280px;
   background: var(--bg-card);
   border: 1px solid var(--border-coral);
   padding: 0.38rem 0.7rem;
@@ -2741,7 +2748,12 @@ sup.ref.is-active {
   .hub-subject-grid {
     grid-template-columns: 1fr;
   }
+  .hub-controls-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
   .hub-search-wrap {
+    flex: 1 1 100%;
     max-width: none;
     width: 100%;
   }
