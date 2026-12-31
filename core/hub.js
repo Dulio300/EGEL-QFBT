@@ -10,6 +10,64 @@
 
   const pad2 = (n) => String(n).padStart(2, '0');
 
+  /* Íconos SVG geométricos monocromáticos por materia (100% offline, heredan color del tema) */
+  const SUBJECT_ICONS = {
+    // ÁREA 01 — ANÁLISIS DE MUESTRAS CLÍNICAS
+    'quimica-analitica': '<path d="M9 3h6M10 3v5.2L5.2 17.5A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-3L14 8.2V3"/><path d="M7.8 14.5h8.4"/><circle cx="10.5" cy="17.2" r="0.9" fill="currentColor" stroke="none"/><circle cx="13.8" cy="16.6" r="0.7" fill="currentColor" stroke="none"/>',
+    'bioquimica-clinica': '<path d="M12 2.8 18.2 6.4v7.2L12 17.2 5.8 13.6V6.4z"/><path d="M8.8 10h2l1.1-2.2 1.4 4.2 1-2h1.2"/><path d="M8 20.5h8M12 17.2v3.3"/>',
+    'hematologia': '<path d="M12 3.2C12 3.2 6.2 9.8 6.2 14.4a5.8 5.8 0 0 0 11.6 0C17.8 9.8 12 3.2 12 3.2z"/><circle cx="12" cy="14.6" r="2.6"/><circle cx="12" cy="14.6" r="0.9" fill="currentColor" stroke="none"/>',
+    'parasitologia': '<ellipse cx="12" cy="10.5" rx="4.4" ry="6"/><circle cx="10.3" cy="9.2" r="0.9" fill="currentColor" stroke="none"/><circle cx="13.7" cy="9.2" r="0.9" fill="currentColor" stroke="none"/><path d="M12 16.5c0 2-1.6 3.5-3.2 4.3M12 16.5c0 2 1.6 3.5 3.2 4.3M10.4 13.2h3.2M7.6 10.5H5.2M18.8 10.5h-2.4"/>',
+    'uroanalisis': '<path d="M9.5 4.2c-3 0-5 2.4-5 5.6 0 3.6 2.1 6.4 4.6 6.4 1.5 0 2.3-1 2.3-2.3 0-1.1-.7-1.8-.7-2.8 0-1 .8-1.7 1.6-2.4.8-.7 1.2-1.4 1.2-2.2 0-1.3-1.4-2.3-4-2.3z"/><path d="M17.2 11.2c0 0-2.6 3.2-2.6 5.2a2.6 2.6 0 0 0 5.2 0c0-2-2.6-5.2-2.6-5.2z"/><path d="M9.5 16.2v4.3"/>',
+    'bacteriologia': '<circle cx="12" cy="12" r="8.5"/><rect x="7.8" y="8.2" width="4.4" height="2.2" rx="1.1" transform="rotate(-28 10 9.3)"/><rect x="11.8" y="13.4" width="4.6" height="2.2" rx="1.1" transform="rotate(24 14.1 14.5)"/><circle cx="15.5" cy="8.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.6" cy="14.8" r="1" fill="currentColor" stroke="none"/>',
+    'inmunologia': '<path d="M12 20.5v-8.2m0 0L6.2 6.5M12 12.3l5.8-5.8"/><path d="M8.8 5.2 5.2 8.8M15.2 5.2l3.6 3.6"/><circle cx="5.2" cy="5.2" r="1.4"/><circle cx="18.8" cy="5.2" r="1.4"/>',
+    'banco-de-sangre': '<rect x="6" y="5.5" width="12" height="14.5" rx="2"/><path d="M9 5.5V3.5h6v2"/><path d="M12 9.4v5.6M9.2 12.2h5.6"/><path d="M9.5 20v1.8M14.5 20v1.8"/>',
+    'biologia-molecular': '<path d="M7.5 3.5c0 4.2 9 4.8 9 8.5s-9 4.3-9 8.5"/><path d="M16.5 3.5c0 4.2-9 4.8-9 8.5s9 4.3 9 8.5"/><path d="M8.5 6.2h7M9.6 9.2h4.8M9.6 14.8h4.8M8.5 17.8h7"/>',
+    'bioestadistica': '<path d="M3.5 19h17"/><path d="M4.2 18.5c2.6 0 3.7-2.6 4.7-6.8C9.8 8 10.7 5.5 12 5.5s2.2 2.5 3.1 6.2c1 4.2 2.1 6.8 4.7 6.8"/><path d="M12 5.5V19" stroke-dasharray="2 2"/>',
+    'gestion-legislacion-lab': '<path d="M12 3.2 5 6v5.8c0 4.4 2.9 7.5 7 9 4.1-1.5 7-4.6 7-9V6z"/><path d="m8.8 12.2 2.2 2.2 4.5-4.6"/>',
+    'biologia-celular': '<circle cx="12" cy="12" r="8.5"/><circle cx="11.2" cy="11.4" r="3.2"/><circle cx="11.2" cy="11.4" r="1" fill="currentColor" stroke="none"/><path d="M15.8 8.2c.9.5 1.3 1.4 1 2.3M7.2 15.8c.9.8 2.2 1.1 3.4.8"/><circle cx="15.8" cy="15.2" r="0.9" fill="currentColor" stroke="none"/>',
+    'bioquimica': '<polygon points="12,3.5 17.5,6.7 17.5,13.1 12,16.3 6.5,13.1 6.5,6.7"/><circle cx="12" cy="9.9" r="2.1"/><path d="M17.5 13.1 20.5 14.8M6.5 13.1 3.5 14.8M12 16.3v4"/>',
+    'anatomia': '<path d="M12 20.2s-6.8-4.3-7.6-9.1C3.8 7.5 6.4 5 9.2 5c1.5 0 2.5.8 2.8 1.9C12.3 5.8 13.3 5 14.8 5c2.8 0 5.4 2.5 4.8 6.1-.8 4.8-7.6 9.1-7.6 9.1z"/><path d="M8.2 11.4h2.1l1-2.2 1.4 4.2 1-2h2.1"/>',
+    'histologia': '<polygon points="8.5,4.2 12,6.2 12,10.2 8.5,12.2 5,10.2 5,6.2"/><polygon points="15.5,4.2 19,6.2 19,10.2 15.5,12.2 12,10.2 12,6.2"/><polygon points="12,10.2 15.5,12.2 15.5,16.2 12,18.2 8.5,16.2 8.5,12.2"/><circle cx="8.5" cy="8.2" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.2" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="14.2" r="0.9" fill="currentColor" stroke="none"/>',
+    'histotecnologia': '<rect x="3.5" y="7" width="17" height="10" rx="1.2"/><rect x="8.5" y="9.2" width="7" height="5.6" rx="0.6"/><path d="M10.5 12h3M12 10.6v2.8"/>',
+    'anatomia-patologica': '<path d="M10 4.5h3v6.5h-3z"/><path d="M11.5 11v2.2M7.5 14.5h9M6 19.5h12"/><path d="M13 7.5a5.5 5.5 0 0 1 2.2 10.2"/><path d="M8.5 19.5l1.5-5"/>',
+    'micologia': '<path d="M4.5 12.2a7.5 7.5 0 0 1 15 0z"/><path d="M9.8 12.2v5.8a2.2 2.2 0 0 0 4.4 0v-5.8"/><circle cx="9" cy="8.8" r="0.9" fill="currentColor" stroke="none"/><circle cx="13.8" cy="7.8" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.8" cy="10.2" r="0.7" fill="currentColor" stroke="none"/>',
+    'virologia': '<polygon points="12,6.2 17,9.1 17,14.9 12,17.8 7,14.9 7,9.1"/><path d="M12 6.2V3.2M12 17.8v3M17 9.1l2.6-1.5M7 14.9l-2.6 1.5M17 14.9l2.6 1.5M7 9.1 4.4 7.6"/><circle cx="12" cy="12" r="1.8"/>',
+
+    // ÁREA 02 — DESARROLLO Y FABRICACIÓN FARMACÉUTICA
+    'quimica-organica': '<polygon points="12,4 18.8,8 18.8,16 12,20 5.2,16 5.2,8"/><path d="M12 6.8 16.4 9.4M16.4 14.6 12 17.2M7.6 14.6V9.4"/>',
+    'quimica-farmaceutica': '<polygon points="8.2,6.2 12.6,8.8 12.6,14 8.2,16.6 3.8,14 3.8,8.8"/><path d="M12.6 11.4h3.2"/><rect x="15.8" y="8.4" width="4.4" height="6" rx="2.2"/><path d="M15.8 11.4h4.4"/>',
+    'analisis-instrumental': '<path d="M3.5 18.5h17"/><path d="M4.5 18.5h3l1.6-7.2 1.7 7.2h1.6l2.1-12 2.2 12h2.8"/><path d="M14.5 4.2v1.6" stroke-dasharray="1.5 1.5"/>',
+    'biofarmacia-farmacocinetica': '<path d="M4 4.5v14.5h16"/><path d="M4.8 18.5C6.2 12 7.5 6.8 9.8 6.8c2.6 0 4 6.6 9.5 9.8"/><circle cx="9.8" cy="6.8" r="1.2" fill="currentColor" stroke="none"/>',
+    'farmacologia': '<path d="M4 15.5h5.2a3.2 3.2 0 0 1 5.6 0H20"/><path d="M9.2 15.5c0-2.5 1.2-4 2.8-4s2.8 1.5 2.8 4"/><circle cx="12" cy="7.2" r="2.6"/><path d="M12 9.8v1.7"/>',
+    'toxicologia': '<path d="M12 3.6c-4.2 0-7.2 2.8-7.2 6.6 0 2.2 1 4 2.5 5.1v2.9h9.4v-2.9c1.5-1.1 2.5-2.9 2.5-5.1 0-3.8-3-6.6-7.2-6.6z"/><circle cx="9.4" cy="10.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10.8" r="1.3" fill="currentColor" stroke="none"/><path d="M10.2 18.2v-2.2M12 18.2v-2.2M13.8 18.2v-2.2"/>',
+    'operaciones-unitarias': '<circle cx="12" cy="12" r="3.4"/><path d="M12 4.2v2.4M12 17.4v2.4M4.2 12h2.4M17.4 12h2.4M6.5 6.5l1.7 1.7M15.8 15.8l1.7 1.7M17.5 6.5l-1.7 1.7M8.2 15.8l-1.7 1.7"/><circle cx="12" cy="12" r="6.6" stroke-dasharray="3.2 2.2"/>',
+    'tecnologia-farmaceutica': '<path d="m7.2 16.8 9.6-9.6a3.4 3.4 0 0 0-4.8-4.8L2.4 12a3.4 3.4 0 0 0 4.8 4.8z" transform="translate(2.4 2.4)"/><path d="m9.6 9.6 4.8 4.8"/>',
+    'control-estadistico-calidad': '<path d="M3.8 6.5h16.4M3.8 17.5h16.4" stroke-dasharray="2.5 2"/><path d="M3.8 12h16.4" opacity="0.55"/><polyline points="4.5,14.5 8,9.2 11.5,13 15,8.2 19,11.2"/><circle cx="15" cy="8.2" r="1.2" fill="currentColor" stroke="none"/>',
+    'aseguramiento-calidad': '<path d="M12 3.4 14.3 5l2.8-.2.8 2.7 2.4 1.5-.8 2.7.8 2.7-2.4 1.5-.8 2.7-2.8-.2L12 20.6 9.7 19l-2.8.2-.8-2.7-2.4-1.5.8-2.7-.8-2.7 2.4-1.5.8-2.7 2.8.2z"/><path d="m9.2 12.1 2 2 3.8-4"/>',
+    'biotecnologia-bioprocesos': '<rect x="6.5" y="6" width="11" height="13.5" rx="3"/><path d="M12 3.2v12.5M9.5 13h5M9.5 16h5"/><circle cx="9.2" cy="9.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.2" r="0.8" fill="currentColor" stroke="none"/>',
+    'quimica-inorganica': '<ellipse cx="12" cy="12" rx="8.8" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="8.8" ry="3.8" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="8.8" ry="3.8" transform="rotate(90 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>',
+    'fisicoquimica': '<path d="M10 4.5a2 2 0 0 1 4 0v9.2a3.6 3.6 0 1 1-4 0z"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor" stroke="none"/><path d="M12 15.1v-5.5M16.5 7.5h2.8M16.5 10.5h2"/>',
+
+    // ÁREA 03 — SERVICIOS FARMACÉUTICOS ASISTENCIALES
+    'farmacologia-clinica': '<path d="M6.5 4.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M11 14v2.2a3.8 3.8 0 0 0 7.6 0v-2.6"/><circle cx="18.6" cy="12" r="1.6"/><path d="M5.2 4.5h2.6M14.2 4.5h2.6"/>',
+    'farmacoterapia': '<rect x="5.5" y="4.5" width="13" height="16" rx="1.6"/><path d="M9 4.5V3.2h6v1.3"/><path d="M8.8 10h6.4M8.8 13.5h4.2M8.8 17h6.4"/>',
+    'farmacovigilancia': '<path d="M12 3.4 4.8 6.4v5.4c0 4.4 3 7.4 7.2 8.8 4.2-1.4 7.2-4.4 7.2-8.8V6.4z"/><path d="M12 8.5v4.2"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/>',
+    'farmacoepidemiologia': '<path d="M4 19.2h16"/><rect x="5.5" y="13.5" width="3" height="5.7"/><rect x="10.5" y="9.8" width="3" height="9.4"/><rect x="15.5" y="6.8" width="3" height="12.4"/><path d="M5.5 9.8 11 6.5l5.5-2"/>',
+    'biofarmacia-asistencial': '<path d="m14.5 4.5 5 5M17 7l-9.5 9.5-3 .8.8-3L14.8 4.8"/><path d="m11.2 8.4 2.2 2.2M8.8 10.8 11 13"/>',
+    'dispensacion-mezclas': '<rect x="6.5" y="4.5" width="11" height="11" rx="2"/><path d="M10 4.5V3h4v1.5M12 15.5v5.2M9.5 10h5M12 7.5v5"/><path d="M10.2 18.2h3.6"/>',
+    'administracion-hospitalaria': '<rect x="4.5" y="5" width="15" height="15" rx="1.2"/><path d="M12 8.2v5.2M9.4 10.8h5.2"/><path d="M9.5 20v-3.8h5V20"/>',
+    'legislacion-sanitaria': '<path d="M12 4.2v15.6M6.5 19.8h11M5.5 7.5h13"/><path d="m5.5 7.5-2.2 5.2h4.4zM18.5 7.5l-2.2 5.2h4.4z"/>',
+    'farmacoeconomia': '<path d="M4.2 19h15.6"/><path d="M5.5 15.5 10 11l3.2 2.8 5.3-6.5"/><path d="M15 7.3h3.5v3.5"/>',
+    'genetica': '<path d="M7.5 4.2c1.2 3.2 3 5.8 4.5 7.8 1.5 2 3.3 4.6 4.5 7.8"/><path d="M16.5 4.2c-1.2 3.2-3 5.8-4.5 7.8-1.5 2-3.3 4.6-4.5 7.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M7.8 7.5h2.2M14 7.5h2.2M7.8 16.5h2.2M14 16.5h2.2"/>'
+  };
+
+  function getSubjectIconHtml(sub) {
+    if (sub.iconSvg) return sub.iconSvg;
+    const paths = SUBJECT_ICONS[sub.courseId];
+    if (!paths) return escapeHtml(sub.initials || 'QFB');
+    return `<svg class="hub-sub-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
+
   function normalize(str) {
     return String(str || '')
       .trim()
@@ -293,7 +351,7 @@
         </div>
         <div class="hub-sub-body">
           <div class="hub-sub-id">
-            <div class="hub-sub-logo">${escapeHtml(sub.initials)}</div>
+            <div class="hub-sub-logo" title="${escapeHtml(sub.name)} (${escapeHtml(sub.initials)})">${getSubjectIconHtml(sub)}</div>
             <div class="hub-sub-titles">
               <div class="hub-sub-name">${escapeHtml(sub.name)}</div>
               <div class="hub-sub-folder">${escapeHtml(area.folder)}/${escapeHtml(sub.courseId)}/</div>

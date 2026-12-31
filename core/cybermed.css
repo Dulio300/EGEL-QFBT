@@ -2952,8 +2952,9 @@ sup.ref.is-active {
 }
 
 .hub-sub-logo {
-  width: 38px;
-  height: 38px;
+  position: relative;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -2964,21 +2965,42 @@ sup.ref.is-active {
   color: var(--sub-accent);
   border: 1px solid var(--sub-border-hover);
   background: var(--sub-bar-bg);
-  box-shadow: inset 0 0 12px var(--sub-inner-glow);
+  box-shadow: inset 0 0 14px var(--sub-inner-glow);
   clip-path: var(--clip-btn);
-  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.hub-sub-svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+[data-theme="dark"] .hub-sub-svg {
+  filter: drop-shadow(0 0 4px var(--sub-glow-top));
 }
 
 .hub-subject-card.is-pending .hub-sub-logo {
   border-color: var(--sub-border);
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .hub-subject-slot:hover .hub-sub-logo,
 .hub-subject-slot:focus-within .hub-sub-logo {
   border-color: var(--sub-accent);
   background: var(--sub-bar-bg-hover);
-  box-shadow: inset 0 0 16px var(--sub-glow-top);
+  box-shadow: inset 0 0 18px var(--sub-glow-top);
+}
+
+.hub-subject-slot:hover .hub-sub-svg,
+.hub-subject-slot:focus-within .hub-sub-svg {
+  transform: scale(1.08);
+}
+
+[data-theme="dark"] .hub-subject-slot:hover .hub-sub-svg,
+[data-theme="dark"] .hub-subject-slot:focus-within .hub-sub-svg {
+  filter: drop-shadow(0 0 7px var(--sub-accent));
 }
 
 .hub-sub-name {
