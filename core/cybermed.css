@@ -691,7 +691,6 @@ sup.ref.is-active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  clip-path: var(--clip-key);
 }
 
 .hud-key-btn {
@@ -703,7 +702,6 @@ sup.ref.is-active {
   background: var(--accent-soft);
   padding: 0.16rem 0.56rem;
   cursor: pointer;
-  clip-path: var(--clip-key);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 

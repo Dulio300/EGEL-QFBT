@@ -29,7 +29,7 @@ window.HUB_DATA = {
     {
       id: 'AREA-01',
       code: 'ÁREA-01',
-      shortTab: 'ÁREA-01 · CLÍNICO (50)',
+      shortTab: 'ÁREA-01 · CLÍNICO',
       folder: 'area-01',
       reactivos: 50,
       title: 'Análisis de Muestras Clínicas',
@@ -71,7 +71,7 @@ window.HUB_DATA = {
     {
       id: 'AREA-02',
       code: 'ÁREA-02',
-      shortTab: 'ÁREA-02 · FARMACÉUTICO (50)',
+      shortTab: 'ÁREA-02 · FARMACÉUTICO',
       folder: 'area-02',
       reactivos: 50,
       title: 'Desarrollo y Fabricación Farmacéutica',
@@ -107,7 +107,7 @@ window.HUB_DATA = {
     {
       id: 'AREA-03',
       code: 'ÁREA-03',
-      shortTab: 'ÁREA-03 · ASISTENCIAL (40)',
+      shortTab: 'ÁREA-03 · ASISTENCIAL',
       folder: 'area-03',
       reactivos: 40,
       title: 'Servicios Farmacéuticos Asistenciales',
