@@ -340,6 +340,8 @@
       </div>
     ` : '';
 
+    const hasReadyInArea = (area.subjects || []).some((s) => s.status === 'ready');
+
     return `
       <div class="hud-card hud-card-stack">
         <div class="hud-section-head">
@@ -354,7 +356,7 @@
               <div><strong style="color:var(--text-title);">Sobresaliente:</strong> ${escapeHtml(area.sobresaliente)}</div>
             </div>
           </div>
-          ${DATA.meta.templateUrl ? `<a class="hud-btn hud-btn-sm" href="${escapeHtml(DATA.meta.templateUrl)}?area=${encodeURIComponent(area.id)}" style="text-decoration:none;flex-shrink:0;" title="Abrir plantilla demo adaptada a ${escapeHtml(area.code)}">PLANTILLA DEMO ${escapeHtml(area.code)} ↗</a>` : ''}
+          ${!hasReadyInArea && DATA.meta.templateUrl ? `<a class="hud-btn hud-btn-sm" href="${escapeHtml(DATA.meta.templateUrl)}?area=${encodeURIComponent(area.id)}" style="text-decoration:none;flex-shrink:0;" title="Abrir plantilla demo adaptada a ${escapeHtml(area.code)}">PLANTILLA DEMO ${escapeHtml(area.code)} ↗</a>` : ''}
         </div>
 
         ${egelBlock}
@@ -387,10 +389,37 @@
       const allSubs = DATA.areas.flatMap((a) => a.subjects || []);
       const egelCount = allSubs.filter((s) => s.type === 'egel').length;
       const extraCount = allSubs.filter((s) => s.type === 'extra').length;
+      const readyTotal = allSubs.filter((s) => s.status === 'ready').length;
+
+      let globalScoreSum = 0;
+      let globalScoreCount = 0;
+      allSubs.forEach((s) => {
+        const p = readCourseProgress(s.courseId);
+        if (p?.bestScore && Number.isFinite(p.bestScore.pct)) {
+          globalScoreSum += p.bestScore.pct;
+          globalScoreCount++;
+        }
+      });
+      const globalAvgPct = globalScoreCount ? Math.round(globalScoreSum / globalScoreCount) : 0;
+
       const tplProgress = readCourseProgress(DATA.meta.templateCourseId);
       const tplLabel = tplProgress?.bestScore
         ? `${tplProgress.bestScore.pct}% (${tplProgress.bestScore.score}/${tplProgress.bestScore.total})`
         : '3 ÁREAS · DEMO';
+
+      const thirdMetricHtml = readyTotal === 0 && DATA.meta.templateUrl
+        ? `
+          <a class="hud-inner-card cover-metric-row" href="${escapeHtml(DATA.meta.templateUrl)}" style="text-decoration:none;border-color:var(--accent);">
+            <span class="caption-text">PLANTILLA DEMO</span>
+            <span class="accent-text" style="font-weight:700;">${escapeHtml(tplLabel)} →</span>
+          </a>
+        `
+        : `
+          <div class="hud-inner-card cover-metric-row">
+            <span class="caption-text">${globalScoreCount ? 'PROM. BENCHMARK' : 'PROGRESO GLOBAL'}</span>
+            <span class="accent-text" style="font-weight:700;">${globalScoreCount ? `${globalAvgPct}% · ` : ''}${pad2(readyTotal)} / ${pad2(allSubs.length)} ACTIVAS</span>
+          </div>
+        `;
 
       const areaOverviewHtml = DATA.areas.map((a) => {
         const m = getAreaMetrics(a);
@@ -442,10 +471,7 @@
                   <span class="caption-text">CONTENIDO EXTRA</span>
                   <span class="accent-text" style="font-weight:700;">${pad2(extraCount)} MATERIAS</span>
                 </div>
-                <a class="hud-inner-card cover-metric-row" href="${escapeHtml(DATA.meta.templateUrl)}" style="text-decoration:none;border-color:var(--accent);">
-                  <span class="caption-text">PLANTILLA DEMO</span>
-                  <span class="accent-text" style="font-weight:700;">${escapeHtml(tplLabel)} →</span>
-                </a>
+                ${thirdMetricHtml}
               </div>
             </div>
 
