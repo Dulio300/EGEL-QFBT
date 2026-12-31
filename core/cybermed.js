@@ -511,14 +511,14 @@
             </span>
           </div>
 
-          <div class="hud-status-right">
+          <div class="hud-status-right hidden" id="statusNavControls">
             <span class="hud-shortcut-group">
               <span id="shortcutRange" class="hud-key">1-${Math.max(1, (COURSE.modules || []).length)}</span>
               <span>Módulos</span>
             </span>
             <span class="hud-shortcut-group">
-              <button type="button" class="hud-key-btn" id="navPrev" aria-label="Anterior">←</button>
-              <button type="button" class="hud-key-btn" id="navNext" aria-label="Siguiente">→</button>
+              <button type="button" class="hud-key-btn" id="navPrev" aria-label="Módulo anterior">←</button>
+              <button type="button" class="hud-key-btn" id="navNext" aria-label="Módulo siguiente">→</button>
               <span id="navActionLabel">Navegación</span>
             </span>
           </div>
@@ -584,6 +584,7 @@
     const sectionText = document.getElementById('statusSectionText');
     const modWrap = document.getElementById('statusModuleWrap');
     const modPill = document.getElementById('statusModulePill');
+    const navControls = document.getElementById('statusNavControls');
     const navLabel = document.getElementById('navActionLabel');
     const prevBtn = document.getElementById('navPrev');
     const nextBtn = document.getElementById('navNext');
@@ -598,12 +599,14 @@
 
     if (sec.renderer === 'teoria' && (COURSE.modules || []).length > 0) {
       modWrap.classList.remove('hidden');
+      if (navControls) navControls.classList.remove('hidden');
       modPill.textContent = `MOD ${pad2(state.moduleIdx + 1)} / ${pad2(COURSE.modules.length)}`;
       prevBtn.title = 'Módulo anterior (←)';
       nextBtn.title = 'Módulo siguiente (→)';
     } else if (sec.renderer === 'lab' && (COURSE.lab?.modules || []).length > 0) {
       const totalLabMods = COURSE.lab.modules.length;
       modWrap.classList.remove('hidden');
+      if (navControls) navControls.classList.remove('hidden');
       modPill.textContent = `MOD ${pad2(state.labModuleIdx + 1)} / ${pad2(totalLabMods)}`;
       if (shortcutRange) shortcutRange.textContent = `1-${totalLabMods}`;
       prevBtn.title = 'Módulo de laboratorio anterior (←)';
@@ -611,6 +614,7 @@
     } else if (sec.renderer === 'casos' && getCaseModules().length > 0) {
       const totalCaseMods = getCaseModules().length;
       modWrap.classList.remove('hidden');
+      if (navControls) navControls.classList.remove('hidden');
       modPill.textContent = `MOD ${pad2(state.caseModuleIdx + 1)} / ${pad2(totalCaseMods)}`;
       if (shortcutRange) shortcutRange.textContent = `1-${totalCaseMods}`;
       prevBtn.title = 'Módulo de casos anterior (←)';
@@ -618,6 +622,7 @@
     } else if (sec.renderer === 'normativa' && getNormModules().length > 0) {
       const totalNormMods = getNormModules().length;
       modWrap.classList.remove('hidden');
+      if (navControls) navControls.classList.remove('hidden');
       modPill.textContent = `MOD ${pad2(state.normModuleIdx + 1)} / ${pad2(totalNormMods)}`;
       if (shortcutRange) shortcutRange.textContent = `1-${totalNormMods}`;
       prevBtn.title = 'Módulo normativo anterior (←)';
@@ -625,6 +630,7 @@
     } else if (sec.renderer === 'simulador' && getQuizModules().length > 0) {
       const totalQMods = getQuizModules().length;
       modWrap.classList.remove('hidden');
+      if (navControls) navControls.classList.remove('hidden');
       if (state.quizMode === 'missed') {
         modPill.textContent = `FALLADAS (${state.missedBank.length})`;
       } else if (state.quizModuleIdx === -1) {
@@ -637,8 +643,7 @@
       nextBtn.title = 'Módulo del simulador siguiente (→)';
     } else {
       modWrap.classList.add('hidden');
-      prevBtn.title = 'Sección anterior (←)';
-      nextBtn.title = 'Sección siguiente (→)';
+      if (navControls) navControls.classList.add('hidden');
     }
   }
 
@@ -771,10 +776,6 @@
       renderActiveSection();
       return;
     }
-
-    const idx = COURSE.sections.findIndex((s) => s.id === state.activeSection);
-    const next = (idx + dir + COURSE.sections.length) % COURSE.sections.length;
-    switchSection(COURSE.sections[next].id);
   }
 
   /* ==========================================================================
