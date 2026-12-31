@@ -12,6 +12,9 @@
   /* Firma Geométrica: Esquinas biseladas (Cyberpunk 2077) */
   --clip-card: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
   --clip-btn: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  --clip-btn-tactical: polygon(7px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 7px);
+  --clip-badge: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  --clip-key: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
 
   /* Semántica fija */
   --sem-ok: #059669;
@@ -26,7 +29,7 @@
 [data-theme="dark"] {
   --bg-top: #2A0C12;
   --bg-body: #090A0F;
-  --grid-line: rgba(255, 255, 255, 0.03);
+  --grid-line: rgba(229, 90, 82, 0.115);
   --bg-card: rgba(14, 15, 22, 0.86);
   --bg-card-solid: #11131C;
   --bg-inner: rgba(9, 10, 15, 0.72);
@@ -87,7 +90,7 @@
 [data-theme="light"] {
   --bg-top: #F4F6F8;
   --bg-body: #F4F6F8;
-  --grid-line: rgba(15, 23, 42, 0.045);
+  --grid-line: rgba(0, 139, 168, 0.13);
   --bg-card: #FFFFFF;
   --bg-card-solid: #FFFFFF;
   --bg-inner: #F8FAFC;
@@ -412,15 +415,20 @@ sup.ref.is-active {
 }
 
 .hud-badge-modules {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-hud);
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--coral-text);
   border: 1px solid var(--border-coral);
-  background: var(--bg-inner);
-  padding: 0.2rem 0.55rem;
-  letter-spacing: 0.06em;
+  border-left: 3px solid var(--coral-text);
+  background: var(--toggle-off-bg);
+  padding: 0.22rem 0.62rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  clip-path: var(--clip-badge);
 }
 
 .hud-area-accent {
@@ -440,40 +448,92 @@ sup.ref.is-active {
   flex-wrap: wrap;
 }
 
-/* Botón táctico estándar */
+/* Botón táctico Cyberpunk (doble bisel, filete lateral, esquina y alto contraste activo) */
 .hud-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   background: var(--bg-inner);
   border: 1px solid var(--border-coral);
+  border-left: 3px solid var(--accent);
   color: var(--accent);
   font-family: var(--font-hud);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.55rem 1rem;
+  padding: 0.56rem 1.08rem 0.56rem 0.96rem;
   cursor: pointer;
-  clip-path: var(--clip-btn);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  clip-path: var(--clip-btn-tactical);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+
+.hud-btn::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.16s ease, background-color 0.16s ease;
+}
+
+[data-theme="dark"] .hud-btn {
+  background: linear-gradient(180deg, rgba(92, 225, 230, 0.09) 0%, rgba(12, 14, 22, 0.92) 100%);
+  border-color: rgba(229, 90, 82, 0.58);
+  border-left-color: var(--accent);
+}
+
+[data-theme="light"] .hud-btn {
+  background: linear-gradient(180deg, rgba(0, 139, 168, 0.06) 0%, #FFFFFF 100%);
+  border-color: rgba(0, 139, 168, 0.38);
+  border-left-color: var(--accent);
 }
 
 .hud-btn:hover {
   background: var(--accent-soft);
   border-color: var(--accent);
+  box-shadow: inset 0 0 14px var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.hud-btn:hover::after {
+  opacity: 1;
 }
 
 .hud-btn-sm {
   font-size: 0.7rem;
-  padding: 0.4rem 0.78rem;
+  padding: 0.42rem 0.88rem 0.42rem 0.76rem;
 }
 
+/* Estado activo de alto contraste (inspirado en los bloques ON iluminados de Cyberpunk 2077) */
 .hud-btn.active {
-  background: var(--accent-soft);
+  background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] .hud-btn.active {
+  color: #071217;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 14px var(--accent-soft);
+}
+
+.hud-btn.active::after {
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.hud-btn.active:hover {
+  background: var(--accent);
+  filter: brightness(1.07);
 }
 
 /* ==========================================================================
@@ -534,15 +594,16 @@ sup.ref.is-active {
 .hud-key {
   font-family: var(--font-hud);
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--accent);
   border: 1px solid var(--accent);
   background: var(--accent-soft);
-  padding: 0.15rem 0.45rem;
+  padding: 0.16rem 0.48rem;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  clip-path: var(--clip-key);
 }
 
 .hud-key-btn {
@@ -552,8 +613,9 @@ sup.ref.is-active {
   color: var(--accent);
   border: 1px solid var(--accent);
   background: var(--accent-soft);
-  padding: 0.14rem 0.52rem;
+  padding: 0.16rem 0.56rem;
   cursor: pointer;
+  clip-path: var(--clip-key);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -672,25 +734,41 @@ sup.ref.is-active {
 }
 
 .hud-badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-hud);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
   background: var(--accent-soft);
   border: 1px solid var(--accent);
-  padding: 0.25rem 0.6rem;
+  border-left: 3px solid var(--accent);
+  padding: 0.27rem 0.78rem 0.27rem 0.65rem;
   width: fit-content;
+  clip-path: var(--clip-badge);
+}
+
+.hud-badge::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  opacity: 0.82;
 }
 
 .hud-badge-muted {
-  color: var(--text-caption);
-  background: var(--bg-inner);
+  color: var(--coral-text);
+  background: var(--toggle-off-bg);
   border-color: var(--border-coral);
+  border-left-color: var(--coral-text);
 }
 
 /* Badges de nivel EGEL */
@@ -703,8 +781,10 @@ sup.ref.is-active {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.62rem;
   border: 1px solid currentColor;
+  border-left-width: 3px;
+  clip-path: var(--clip-badge);
 }
 
 .egel-level.satisfactorio {
@@ -2519,12 +2599,15 @@ sup.ref.is-active {
   width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-coral);
-  padding: 0.42rem 0.75rem;
-  clip-path: var(--clip-btn);
+  border-left: 3px solid var(--accent);
+  padding: 0.44rem 0.78rem;
+  clip-path: var(--clip-btn-tactical);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .hub-search-wrap:focus-within {
   border-color: var(--accent);
+  box-shadow: inset 0 0 12px var(--accent-soft);
 }
 
 .hub-search-input {
@@ -3038,8 +3121,10 @@ sup.ref.is-active {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.12rem 0.42rem;
+  padding: 0.15rem 0.5rem;
   border: 1px solid currentColor;
+  border-left-width: 2.5px;
+  clip-path: var(--clip-key);
   flex-shrink: 0;
 }
 
