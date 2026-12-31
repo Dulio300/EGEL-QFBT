@@ -12,9 +12,8 @@
   /* Firma Geométrica: Esquinas biseladas (Cyberpunk 2077) */
   --clip-card: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
   --clip-btn: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-  --clip-btn-tactical: polygon(0 0, 100% 0, 100% 100%, 24px 100%, 17px calc(100% - 6px), 0 calc(100% - 6px));
-  --clip-btn-tactical-sm: polygon(0 0, 100% 0, 100% 100%, 18px 100%, 12px calc(100% - 5px), 0 calc(100% - 5px));
-  --clip-theme-btn: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 25px 100%, 18px calc(100% - 7px), 0 calc(100% - 7px));
+  --clip-btn-tactical: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 25px 100%, 18px calc(100% - 7px), 0 calc(100% - 7px));
+  --clip-btn-tactical-sm: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 18px 100%, 12px calc(100% - 5px), 0 calc(100% - 5px));
   --clip-badge: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
   --clip-pill: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
   --clip-key: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
@@ -490,7 +489,7 @@ sup.ref.is-active {
   flex-wrap: wrap;
 }
 
-/* Botón táctico Cyberdeck (muesca escalonada inferior izquierda + triángulo superior derecho) */
+/* Botón base Cyberdeck (extremo izquierdo escalonado + extremo derecho biselado, sin triángulo superior) */
 .hud-btn {
   position: relative;
   display: inline-flex;
@@ -504,24 +503,10 @@ sup.ref.is-active {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.56rem 1.38rem 0.68rem 1rem;
+  padding: 0.58rem 1.3rem 0.68rem 1.05rem;
   cursor: pointer;
   clip-path: var(--clip-btn-tactical);
   transition: background 0.16s ease, color 0.16s ease, box-shadow 0.18s ease, transform 0.14s ease, filter 0.18s ease;
-}
-
-.hud-btn::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
-  opacity: 0.9;
-  pointer-events: none;
-  transition: opacity 0.16s ease, background-color 0.16s ease;
 }
 
 [data-theme="dark"] .hud-btn {
@@ -549,22 +534,13 @@ sup.ref.is-active {
   transform: translateY(-1px);
 }
 
-.hud-btn:hover::after {
-  opacity: 1;
-}
-
 .hud-btn-sm {
   font-size: 0.7rem;
-  padding: 0.44rem 1.18rem 0.56rem 0.85rem;
+  padding: 0.44rem 1.02rem 0.56rem 0.86rem;
   clip-path: var(--clip-btn-tactical-sm);
 }
 
-.hud-btn-sm::after {
-  width: 6px;
-  height: 6px;
-}
-
-/* Estado activo de alto contraste */
+/* Estado activo seleccionado: color sólido de alto contraste */
 .hud-btn.active {
   background: var(--accent);
   color: #FFFFFF;
@@ -577,11 +553,6 @@ sup.ref.is-active {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52);
 }
 
-.hud-btn.active::after {
-  background: currentColor;
-  opacity: 0.9;
-}
-
 .hud-btn.active:hover {
   background: var(--accent);
   color: #FFFFFF;
@@ -592,17 +563,11 @@ sup.ref.is-active {
   color: #071217;
 }
 
-/* Botón de cambio de tema (Zona 1): color sólido, sin triángulo superior, mezcla izq. escalonada + der. biselada */
+/* Botón de cambio de tema (Zona 1): misma estructura base en color sólido */
 #themeToggle.hud-btn {
   background: var(--accent);
   color: #FFFFFF;
-  clip-path: var(--clip-theme-btn);
-  padding: 0.58rem 1.32rem 0.68rem 1.05rem;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-#themeToggle.hud-btn::after {
-  display: none;
 }
 
 [data-theme="dark"] #themeToggle.hud-btn {
