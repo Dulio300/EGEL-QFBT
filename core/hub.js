@@ -432,7 +432,7 @@
               <div><strong style="color:var(--text-title);">Sobresaliente:</strong> ${escapeHtml(area.sobresaliente)}</div>
             </div>
           </div>
-          ${!hasReadyInArea && DATA.meta.templateUrl ? `<a class="hud-btn hud-btn-sm" href="${escapeHtml(DATA.meta.templateUrl)}?area=${encodeURIComponent(area.id)}" style="text-decoration:none;flex-shrink:0;" title="Abrir plantilla demo adaptada a ${escapeHtml(area.code)}">PLANTILLA DEMO ${escapeHtml(area.code)} ↗</a>` : ''}
+          ${!hasReadyInArea && DATA.meta.templateUrl ? `<a class="hud-btn hud-btn-sm" href="${escapeHtml(DATA.meta.templateUrl)}?area=${encodeURIComponent(area.id)}" style="text-decoration:none;flex-shrink:0;" title="Abrir plantilla demo adaptada a ${escapeHtml(area.code)}">PLANTILLA DEMO ${escapeHtml(area.code)}</a>` : ''}
         </div>
 
         ${egelBlock}
@@ -485,9 +485,9 @@
 
       const thirdMetricHtml = readyTotal === 0 && DATA.meta.templateUrl
         ? `
-          <a class="hud-inner-card cover-metric-row" href="${escapeHtml(DATA.meta.templateUrl)}" style="text-decoration:none;border-color:var(--accent);">
-            <span class="caption-text">PLANTILLA DEMO</span>
-            <span class="accent-text" style="font-weight:700;">${escapeHtml(tplLabel)} →</span>
+          <a class="hud-btn hub-demo-btn" href="${escapeHtml(DATA.meta.templateUrl)}" title="Abrir plantilla demo adaptable a las 3 áreas">
+            <span>PLANTILLA DEMO</span>
+            <span>${escapeHtml(tplLabel)}</span>
           </a>
         `
         : `
