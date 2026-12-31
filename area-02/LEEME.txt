@@ -1,0 +1,7 @@
+Carpeta para las materias de ÁREA-02 // Desarrollo y Fabricación de Productos Farmacéuticos (50 reactivos + Contenido Extra).
+
+Cómo agregar una materia aquí:
+1. Copia la carpeta "../plantilla" aquí dentro y renómbrala (ej. "tecnologia-farmaceutica").
+2. En su "index.html", cambia "../core/" por "../../core/".
+3. En su "data.js", cambia hubUrl a "../../index.html" y asigna su meta.id.
+4. En "../../hub-data.js", cambia status: 'pending' a status: 'ready'.
