@@ -12,7 +12,8 @@
   /* Firma Geométrica: Esquinas biseladas (Cyberpunk 2077) */
   --clip-card: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
   --clip-btn: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-  --clip-btn-tactical: polygon(7px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 7px);
+  --clip-btn-tactical: polygon(0 0, 100% 0, 100% 100%, 24px 100%, 17px calc(100% - 6px), 0 calc(100% - 6px));
+  --clip-btn-tactical-sm: polygon(0 0, 100% 0, 100% 100%, 18px 100%, 12px calc(100% - 5px), 0 calc(100% - 5px));
   --clip-badge: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   --clip-key: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
 
@@ -448,59 +449,62 @@ sup.ref.is-active {
   flex-wrap: wrap;
 }
 
-/* Botón táctico Cyberpunk (doble bisel, filete lateral, esquina y alto contraste activo) */
+/* Botón táctico Cyberdeck (muesca escalonada inferior izquierda + triángulo superior derecho) */
 .hud-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--bg-inner);
-  border: 1px solid var(--border-coral);
-  border-left: 3px solid var(--accent);
+  border: none;
   color: var(--accent);
   font-family: var(--font-hud);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.56rem 1.08rem 0.56rem 0.96rem;
+  padding: 0.56rem 1.38rem 0.68rem 1rem;
   cursor: pointer;
   clip-path: var(--clip-btn-tactical);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.18s ease, transform 0.14s ease, filter 0.18s ease;
 }
 
 .hud-btn::after {
   content: "";
   position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 6px;
-  height: 6px;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
   background: var(--accent);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
-  opacity: 0.7;
+  opacity: 0.9;
   pointer-events: none;
   transition: opacity 0.16s ease, background-color 0.16s ease;
 }
 
 [data-theme="dark"] .hud-btn {
-  background: linear-gradient(180deg, rgba(92, 225, 230, 0.09) 0%, rgba(12, 14, 22, 0.92) 100%);
-  border-color: rgba(229, 90, 82, 0.58);
-  border-left-color: var(--accent);
+  background: linear-gradient(180deg, rgba(92, 225, 230, 0.20) 0%, rgba(18, 28, 36, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(92, 225, 230, 0.42), inset 0 0 14px rgba(92, 225, 230, 0.10);
 }
 
 [data-theme="light"] .hud-btn {
-  background: linear-gradient(180deg, rgba(0, 139, 168, 0.06) 0%, #FFFFFF 100%);
-  border-color: rgba(0, 139, 168, 0.38);
-  border-left-color: var(--accent);
+  background: linear-gradient(180deg, rgba(0, 139, 168, 0.18) 0%, rgba(0, 139, 168, 0.09) 100%);
+  color: #00667D;
+  box-shadow: inset 0 1px 0 rgba(0, 139, 168, 0.45), inset 0 0 0 1px rgba(0, 139, 168, 0.22);
 }
 
-.hud-btn:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  box-shadow: inset 0 0 14px var(--accent-soft);
+[data-theme="dark"] .hud-btn:hover {
+  background: linear-gradient(180deg, rgba(92, 225, 230, 0.34) 0%, rgba(22, 42, 52, 0.96) 100%);
+  color: #E6FCFD;
+  box-shadow: inset 0 1px 0 rgba(92, 225, 230, 0.78), inset 0 0 18px rgba(92, 225, 230, 0.22);
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .hud-btn:hover {
+  background: linear-gradient(180deg, rgba(0, 139, 168, 0.28) 0%, rgba(0, 139, 168, 0.16) 100%);
+  color: #004E60;
+  box-shadow: inset 0 1px 0 rgba(0, 139, 168, 0.72), inset 0 0 0 1px rgba(0, 139, 168, 0.38);
   transform: translateY(-1px);
 }
 
@@ -510,30 +514,41 @@ sup.ref.is-active {
 
 .hud-btn-sm {
   font-size: 0.7rem;
-  padding: 0.42rem 0.88rem 0.42rem 0.76rem;
+  padding: 0.44rem 1.18rem 0.56rem 0.85rem;
+  clip-path: var(--clip-btn-tactical-sm);
 }
 
-/* Estado activo de alto contraste (inspirado en los bloques ON iluminados de Cyberpunk 2077) */
+.hud-btn-sm::after {
+  width: 6px;
+  height: 6px;
+}
+
+/* Estado activo de alto contraste */
 .hud-btn.active {
   background: var(--accent);
-  border-color: var(--accent);
   color: #FFFFFF;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 [data-theme="dark"] .hud-btn.active {
+  background: var(--accent);
   color: #071217;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 14px var(--accent-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52);
 }
 
 .hud-btn.active::after {
   background: currentColor;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .hud-btn.active:hover {
   background: var(--accent);
-  filter: brightness(1.07);
+  color: #FFFFFF;
+  filter: brightness(1.08);
+}
+
+[data-theme="dark"] .hud-btn.active:hover {
+  color: #071217;
 }
 
 /* ==========================================================================
@@ -2601,7 +2616,7 @@ sup.ref.is-active {
   border: 1px solid var(--border-coral);
   border-left: 3px solid var(--accent);
   padding: 0.44rem 0.78rem;
-  clip-path: var(--clip-btn-tactical);
+  clip-path: var(--clip-btn);
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
