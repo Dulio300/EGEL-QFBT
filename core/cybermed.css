@@ -71,6 +71,7 @@
 [data-theme="dark"][data-section="simulador"] {
   --bg-top: #1E290A;
   --bg-body: #090C08;
+  --grid-line: rgba(212, 255, 56, 0.09);
   --bg-card: rgba(14, 18, 13, 0.90);
   --bg-card-solid: #10150F;
   --bg-inner: rgba(10, 14, 12, 0.80);
@@ -132,6 +133,7 @@
 [data-theme="light"][data-section="simulador"] {
   --bg-top: #ECF3DF;
   --bg-body: #F4F7F0;
+  --grid-line: rgba(77, 124, 15, 0.115);
   --bg-card: #FFFFFF;
   --bg-card-solid: #FFFFFF;
   --bg-inner: #F8FAF5;
@@ -2181,59 +2183,109 @@ sup.ref.is-active {
   color: var(--breach-ink);
 }
 
-/* Simulador: botones de Zona 1 y Zona 4.1 en color complementario Breach Turquesa/Cian */
-[data-theme="dark"][data-section="simulador"] .hud-header-actions .hud-btn,
-[data-theme="dark"][data-section="simulador"] .hud-section-head .hud-btn,
-[data-theme="dark"][data-section="simulador"] .hud-controls-bar .hud-btn,
-[data-theme="dark"][data-section="simulador"] .lab-toolbar .hud-btn {
-  background: linear-gradient(180deg, rgba(0, 229, 195, 0.22) 0%, rgba(9, 28, 28, 0.94) 100%);
+/* Simulador: indicador de módulos (Zona 1) en turquesa complementario (sin rojo) */
+[data-theme="dark"][data-section="simulador"] .hud-badge-modules,
+[data-theme="dark"][data-section="simulador"] .hud-badge-muted {
   color: var(--breach-cyan);
-  box-shadow: inset 0 1px 0 rgba(0, 229, 195, 0.48), inset 0 0 14px rgba(0, 229, 195, 0.12);
+  border-color: var(--breach-cyan);
+  background: var(--breach-cyan-soft);
+  box-shadow: inset 0 0 14px var(--breach-cyan-soft);
 }
 
-[data-theme="dark"][data-section="simulador"] .hud-header-actions .hud-btn:hover,
-[data-theme="dark"][data-section="simulador"] .hud-section-head .hud-btn:hover,
-[data-theme="dark"][data-section="simulador"] .hud-controls-bar .hud-btn:hover,
-[data-theme="dark"][data-section="simulador"] .lab-toolbar .hud-btn:hover {
-  background: linear-gradient(180deg, rgba(0, 229, 195, 0.46) 0%, rgba(16, 62, 58, 0.96) 100%);
-  color: #FFFFFF;
-  box-shadow: inset 0 1px 0 rgba(160, 255, 240, 0.95), inset 0 0 24px rgba(0, 229, 195, 0.36);
-}
-
-[data-theme="dark"][data-section="simulador"] .hud-header-actions #themeToggle.hud-btn,
-[data-theme="dark"][data-section="simulador"] .hud-section-head .hud-btn.active,
-[data-theme="dark"][data-section="simulador"] .hud-controls-bar .hud-btn.active,
-[data-theme="dark"][data-section="simulador"] .lab-toolbar .hud-btn.active {
+[data-theme="dark"][data-section="simulador"] .hud-badge-modules::after,
+[data-theme="dark"][data-section="simulador"] .hud-badge-muted::after {
   background: var(--breach-cyan);
-  color: #061816;
+}
+
+[data-theme="light"][data-section="simulador"] .hud-badge-modules,
+[data-theme="light"][data-section="simulador"] .hud-badge-muted {
+  color: var(--breach-cyan);
+  border-color: var(--breach-cyan);
+  background: var(--breach-cyan-soft);
+  box-shadow: inset 0 0 12px var(--breach-cyan-soft);
+}
+
+[data-theme="light"][data-section="simulador"] .hud-badge-modules::after,
+[data-theme="light"][data-section="simulador"] .hud-badge-muted::after {
+  background: var(--breach-cyan);
+}
+
+/* Simulador: todos los botones (.hud-btn) en tonalidad verde volt (activo y tema en verde sólido) */
+[data-theme="dark"][data-section="simulador"] .hud-btn {
+  background: linear-gradient(180deg, rgba(212, 255, 56, 0.22) 0%, rgba(16, 26, 10, 0.94) 100%);
+  color: var(--breach-volt);
+  box-shadow: inset 0 1px 0 rgba(212, 255, 56, 0.48), inset 0 0 14px rgba(212, 255, 56, 0.12);
+}
+
+[data-theme="dark"][data-section="simulador"] .hud-btn:hover {
+  background: linear-gradient(180deg, rgba(212, 255, 56, 0.46) 0%, rgba(36, 54, 16, 0.96) 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(242, 255, 175, 0.95), inset 0 0 24px rgba(212, 255, 56, 0.36);
+}
+
+[data-theme="dark"][data-section="simulador"] #themeToggle.hud-btn,
+[data-theme="dark"][data-section="simulador"] .hud-btn.active {
+  background: var(--breach-volt);
+  color: var(--breach-ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-[data-theme="light"][data-section="simulador"] .hud-header-actions .hud-btn,
-[data-theme="light"][data-section="simulador"] .hud-section-head .hud-btn,
-[data-theme="light"][data-section="simulador"] .hud-controls-bar .hud-btn,
-[data-theme="light"][data-section="simulador"] .lab-toolbar .hud-btn {
-  background: linear-gradient(180deg, rgba(8, 145, 178, 0.18) 0%, rgba(8, 145, 178, 0.09) 100%);
-  color: #0E7490;
-  box-shadow: inset 0 1px 0 rgba(8, 145, 178, 0.48), inset 0 0 0 1px rgba(8, 145, 178, 0.24);
+[data-theme="dark"][data-section="simulador"] #themeToggle.hud-btn:hover,
+[data-theme="dark"][data-section="simulador"] .hud-btn.active:hover {
+  background: var(--breach-volt);
+  color: var(--breach-ink);
+  filter: brightness(1.08);
 }
 
-[data-theme="light"][data-section="simulador"] .hud-header-actions .hud-btn:hover,
-[data-theme="light"][data-section="simulador"] .hud-section-head .hud-btn:hover,
-[data-theme="light"][data-section="simulador"] .hud-controls-bar .hud-btn:hover,
-[data-theme="light"][data-section="simulador"] .lab-toolbar .hud-btn:hover {
-  background: linear-gradient(180deg, rgba(8, 145, 178, 0.36) 0%, rgba(8, 145, 178, 0.22) 100%);
-  color: #083344;
-  box-shadow: inset 0 1px 0 rgba(8, 145, 178, 0.92), inset 0 0 14px rgba(8, 145, 178, 0.18), inset 0 0 0 1px rgba(8, 145, 178, 0.48);
+[data-theme="light"][data-section="simulador"] .hud-btn {
+  background: linear-gradient(180deg, rgba(101, 163, 13, 0.22) 0%, rgba(77, 124, 15, 0.10) 100%);
+  color: #365314;
+  box-shadow: inset 0 1px 0 rgba(77, 124, 15, 0.50), inset 0 0 0 1px rgba(77, 124, 15, 0.25);
 }
 
-[data-theme="light"][data-section="simulador"] .hud-header-actions #themeToggle.hud-btn,
-[data-theme="light"][data-section="simulador"] .hud-section-head .hud-btn.active,
-[data-theme="light"][data-section="simulador"] .hud-controls-bar .hud-btn.active,
-[data-theme="light"][data-section="simulador"] .lab-toolbar .hud-btn.active {
-  background: var(--breach-cyan);
+[data-theme="light"][data-section="simulador"] .hud-btn:hover {
+  background: linear-gradient(180deg, rgba(101, 163, 13, 0.36) 0%, rgba(77, 124, 15, 0.22) 100%);
+  color: #1A2E05;
+  box-shadow: inset 0 1px 0 rgba(77, 124, 15, 0.92), inset 0 0 14px rgba(101, 163, 13, 0.18), inset 0 0 0 1px rgba(77, 124, 15, 0.48);
+}
+
+[data-theme="light"][data-section="simulador"] #themeToggle.hud-btn,
+[data-theme="light"][data-section="simulador"] .hud-btn.active {
+  background: var(--accent);
   color: #FFFFFF;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+[data-theme="light"][data-section="simulador"] #themeToggle.hud-btn:hover,
+[data-theme="light"][data-section="simulador"] .hud-btn.active:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  filter: brightness(1.08);
+}
+
+/* Simulador: navegador de reactivos (.hud-stepper) en tonalidad verde volt */
+[data-theme="dark"][data-section="simulador"] .hud-stepper {
+  background: linear-gradient(180deg, rgba(212, 255, 56, 0.24) 0%, rgba(16, 28, 10, 0.94) 100%);
+  color: var(--breach-volt);
+  box-shadow: inset 0 1px 0 rgba(212, 255, 56, 0.58), inset 0 0 18px rgba(212, 255, 56, 0.12);
+}
+
+[data-theme="dark"][data-section="simulador"] .hud-stepper:hover {
+  background: linear-gradient(180deg, rgba(212, 255, 56, 0.44) 0%, rgba(36, 54, 16, 0.96) 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(242, 255, 175, 0.95), inset 0 0 26px rgba(212, 255, 56, 0.34);
+}
+
+[data-theme="light"][data-section="simulador"] .hud-stepper {
+  background: linear-gradient(180deg, rgba(101, 163, 13, 0.24) 0%, rgba(77, 124, 15, 0.10) 100%);
+  color: #365314;
+  box-shadow: inset 0 1px 0 rgba(77, 124, 15, 0.58), inset 0 0 0 1px rgba(77, 124, 15, 0.26);
+}
+
+[data-theme="light"][data-section="simulador"] .hud-stepper:hover {
+  background: linear-gradient(180deg, rgba(101, 163, 13, 0.36) 0%, rgba(77, 124, 15, 0.22) 100%);
+  color: #1A2E05;
+  box-shadow: inset 0 1px 0 rgba(77, 124, 15, 0.90), inset 0 0 0 1px rgba(77, 124, 15, 0.45);
 }
 
 .quiz-flag-pill {
