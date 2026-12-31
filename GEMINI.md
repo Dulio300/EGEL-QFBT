@@ -47,7 +47,7 @@ Cuando el usuario pida armar una materia (ej. `area-01/hematologia` con apuntes,
    - Cambia `../core/cybermed.js` → `../../core/cybermed.js`.
 3. **Llenar `<area>/<slug>/data.js` (`window.COURSE_DATA`):**
    - `meta.id`: exactamente igual al `courseId` en `hub-data.js` (sincroniza Benchmark y banco de errores en `localStorage`).
-   - `meta.initials`, `meta.name`, `meta.activeArea` (`'AREA-01'`, `'AREA-02'` o `'AREA-03'`), `meta.hubUrl: '../../index.html'`, `meta.defaultTheme: 'light'`.
+   - `meta.initials`, `meta.name`, `meta.activeArea` (`'AREA-01'`, `'AREA-02'` o `'AREA-03'`), `meta.hubUrl: '../../index.html'`, `meta.defaultTheme: 'light'` (y **elimina** `allowAreaPreview: true`, que es exclusivo de la plantilla demo).
    - `glossary`: define los términos clave usados con `<span class="key-concept" data-term="clave">...</span>`.
    - `references`: citas en formato **APA 7** numeradas (`'1'`, `'2'`, ...) correspondientes a cada `<sup class="ref">[n]</sup>`.
    - Secciones (`modules` en Teoría, `lab.modules`, `cases.modules`, `normativa.modules`, `quiz.modules`):

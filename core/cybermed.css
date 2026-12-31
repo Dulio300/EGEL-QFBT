@@ -841,6 +841,26 @@ sup.ref.is-active {
   line-height: 1.3;
 }
 
+.topic-option-meta {
+  font-family: var(--font-hud);
+  font-size: 0.64rem;
+  color: var(--text-caption);
+  letter-spacing: 0.04em;
+  margin-top: 0.1rem;
+}
+
+.hub-areas-trigger[aria-expanded="true"] .topic-caret {
+  transform: rotate(180deg);
+}
+
+.hub-areas-menu {
+  left: auto;
+  right: 0;
+  min-width: 310px;
+  max-width: min(92vw, 370px);
+  max-height: 320px;
+}
+
 /* ---------- STEPPER Y PROGRESO SEGMENTADO ---------- */
 .hud-stepper-wrap {
   min-width: 290px;
@@ -1030,7 +1050,41 @@ sup.ref.is-active {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+}
+
+.area-card.is-clickable {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.area-card.is-clickable:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.area-card-foot {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-coral);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-hud);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.area-card-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.area-card-link:hover {
+  text-decoration: underline;
 }
 
 .area-card.is-active-area {

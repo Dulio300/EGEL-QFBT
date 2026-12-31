@@ -15,7 +15,7 @@ window.HUB_DATA = {
     initials: 'QFB',
     title: 'CENTRO DE ESTUDIO',
     accentTitle: 'EGEL PLUS QFB',
-    subtitle: 'HUB PRINCIPAL // QUÍMICO FARMACÉUTICO BIOTECNÓLOGO',
+    subtitle: 'PÁGINA PRINCIPAL // QUÍMICO FARMACÉUTICO BIOTECNÓLOGO',
     description:
       'Mapa centralizado de estudio para el semestre y el examen <strong>EGEL Plus QFB</strong> (140 reactivos disciplinares). Cada materia vive en su propia carpeta dentro de su área oficial y sincroniza automáticamente su mejor Benchmark y banco de errores.',
     templateUrl: './plantilla/index.html',

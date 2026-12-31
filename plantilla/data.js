@@ -20,7 +20,8 @@ window.COURSE_DATA = {
     activeArea: 'AREA-01',
     subtitle: 'PLATAFORMA DE ESTUDIO // QUÍMICO FARMACÉUTICO BIOTECNÓLOGO',
     hubUrl: '../index.html', // Cambia a '../../index.html' al copiarla dentro de area-01/, area-02/ o area-03/
-    defaultTheme: 'light'
+    defaultTheme: 'light',
+    allowAreaPreview: true // Solo para la plantilla demo (permite probar ÁREA-01, 02 y 03); omítelo al crear una materia real
   },
 
   /* --------------------------------------------------------------------------

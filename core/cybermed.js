@@ -476,7 +476,7 @@
           </div>
 
           <div class="hud-header-actions">
-            ${meta.hubUrl ? `<a class="hud-btn hud-btn-sm" href="${escapeHtml(meta.hubUrl)}" style="text-decoration:none;" title="Volver al HUB principal EGEL Plus QFB">← HUB</a>` : ''}
+            ${meta.hubUrl ? `<a class="hud-btn hud-btn-sm" href="${escapeHtml(meta.hubUrl)}" style="text-decoration:none;" title="Volver a la Página Principal EGEL Plus QFB">← PÁGINA PRINCIPAL</a>` : ''}
             <button type="button" id="openBibBtn" class="hud-btn hud-btn-sm" title="Ver referencias APA 7 de la materia">
               APA [${Object.keys(COURSE.references || {}).length}]
             </button>
@@ -955,23 +955,56 @@
       ? `${state.bestScore.pct}% (${state.bestScore.score}/${state.bestScore.total})`
       : 'SIN REGISTRO';
 
+    const canPreviewAreas = Boolean(meta.allowAreaPreview);
     const areaCardsHtml = ['AREA-01', 'AREA-02', 'AREA-03'].map((code) => {
       const a = areas[code];
       const isActive = meta.activeArea === code;
+      const areaHubHref = meta.hubUrl ? `${meta.hubUrl}#${code}` : '';
+      const innerCard = `
+        <div class="area-card-head">
+          <span class="accent-text">${a.code} // ${a.reactivos} REACTIVOS</span>
+          ${isActive ? '<span class="area-active-pill">ÁREA ACTIVA</span>' : ''}
+        </div>
+        <h3 class="hud-title hud-title-sm">${escapeHtml(a.title)}</h3>
+        <p class="lab-caption" style="margin-top:0.2rem;">${escapeHtml(a.summary)}</p>
+        ${isActive ? `
+          <div class="area-criteria">
+            <div><strong style="color:var(--text-title);">Satisfactorio:</strong> ${escapeHtml(a.satisfactorio)}</div>
+            <div><strong style="color:var(--text-title);">Sobresaliente:</strong> ${escapeHtml(a.sobresaliente)}</div>
+          </div>
+        ` : ''}
+      `;
+
+      if (canPreviewAreas) {
+        const footHtml = isActive
+          ? (areaHubHref
+            ? `<div class="area-card-foot"><span class="caption-text">DEMO EN ${a.code}</span><a class="area-card-link" href="${escapeHtml(areaHubHref)}" data-area-hub-link="true">VER MATERIAS →</a></div>`
+            : `<div class="area-card-foot"><span class="accent-text">VISTA DEMO ACTIVA</span></div>`)
+          : `<div class="area-card-foot"><span class="accent-text">ADAPTAR DEMO A ${a.code} →</span>${areaHubHref ? `<a class="area-card-link" href="${escapeHtml(areaHubHref)}" data-area-hub-link="true">MATERIAS ↗</a>` : ''}</div>`;
+
+        return `
+          <div class="hud-inner-card area-card is-clickable ${isActive ? 'is-active-area' : ''}" data-preview-area="${code}" role="button" tabindex="0" aria-pressed="${isActive ? 'true' : 'false'}" title="Adaptar plantilla demo a ${escapeHtml(a.code)}">
+            ${innerCard}
+            ${footHtml}
+          </div>
+        `;
+      }
+
+      if (areaHubHref) {
+        return `
+          <a class="hud-inner-card area-card is-clickable ${isActive ? 'is-active-area' : ''}" href="${escapeHtml(areaHubHref)}" title="Ir al apartado de materias de ${escapeHtml(a.code)} en Página Principal">
+            ${innerCard}
+            <div class="area-card-foot">
+              <span class="caption-text">PÁGINA PRINCIPAL</span>
+              <span class="accent-text">VER MATERIAS DE ${a.code} →</span>
+            </div>
+          </a>
+        `;
+      }
+
       return `
         <div class="hud-inner-card area-card ${isActive ? 'is-active-area' : ''}">
-          <div class="area-card-head">
-            <span class="accent-text">${a.code} // ${a.reactivos} REACTIVOS</span>
-            ${isActive ? '<span class="area-active-pill">ÁREA ACTIVA</span>' : ''}
-          </div>
-          <h3 class="hud-title hud-title-sm">${escapeHtml(a.title)}</h3>
-          <p class="lab-caption" style="margin-top:0.2rem;">${escapeHtml(a.summary)}</p>
-          ${isActive ? `
-            <div class="area-criteria">
-              <div><strong style="color:var(--text-title);">Satisfactorio:</strong> ${escapeHtml(a.satisfactorio)}</div>
-              <div><strong style="color:var(--text-title);">Sobresaliente:</strong> ${escapeHtml(a.sobresaliente)}</div>
-            </div>
-          ` : ''}
+          ${innerCard}
         </div>
       `;
     }).join('');
@@ -1021,6 +1054,40 @@
     stage.querySelectorAll('[data-jump]').forEach((btn) => {
       btn.addEventListener('click', () => switchSection(btn.dataset.jump));
     });
+
+    if (canPreviewAreas) {
+      stage.querySelectorAll('[data-area-hub-link]').forEach((link) => {
+        link.addEventListener('click', (e) => e.stopPropagation());
+      });
+
+      const applyPreviewArea = (code) => {
+        if (!EGEL_AREAS[code] || COURSE.meta.activeArea === code) return;
+        COURSE.meta.activeArea = code;
+        const nextArea = EGEL_AREAS[code];
+        const accentEl = document.getElementById('headerAreaAccent');
+        const statusEl = document.getElementById('statusAreaText');
+        if (accentEl) accentEl.textContent = nextArea.code;
+        if (statusEl) statusEl.textContent = nextArea.fullTitle;
+        try {
+          if (global.history && typeof global.history.replaceState === 'function') {
+            const url = new URL(global.location.href);
+            url.searchParams.set('area', code);
+            global.history.replaceState(null, '', url.toString());
+          }
+        } catch (_) {}
+        renderActiveSection();
+      };
+
+      stage.querySelectorAll('[data-preview-area]').forEach((card) => {
+        card.addEventListener('click', () => applyPreviewArea(card.dataset.previewArea));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            applyPreviewArea(card.dataset.previewArea);
+          }
+        });
+      });
+    }
   });
 
   /* ---------- 01 · TEORÍA (JERARQUÍA REAL DE 4 NIVELES) ---------- */
@@ -2936,11 +3003,28 @@
   }
 
   /* ---------- ARRANQUE DEL MOTOR ---------- */
+  function resolvePreviewAreaParam() {
+    try {
+      const params = new URLSearchParams(global.location?.search || '');
+      const fromQuery = String(params.get('area') || '').trim().toUpperCase();
+      if (EGEL_AREAS[fromQuery]) return fromQuery;
+    } catch (_) {}
+    const fromHash = String(global.location?.hash || '').replace(/^#/, '').trim().toUpperCase();
+    if (EGEL_AREAS[fromHash]) return fromHash;
+    return null;
+  }
+
   function init(courseData) {
     COURSE = courseData || global.COURSE_DATA;
     if (!COURSE) {
       console.error('[CyberMed] No se encontró window.COURSE_DATA.');
       return;
+    }
+
+    // Permitir adaptar la plantilla demo a cualquiera de las 3 áreas vía ?area=AREA-0X
+    if (COURSE.meta?.allowAreaPreview) {
+      const previewArea = resolvePreviewAreaParam();
+      if (previewArea) COURSE.meta.activeArea = previewArea;
     }
 
     // Registrar vistas personalizadas declaradas en la propia materia (si existen)
