@@ -93,7 +93,7 @@
 [data-theme="light"] {
   --bg-top: #F4F6F8;
   --bg-body: #F4F6F8;
-  --grid-line: rgba(0, 139, 168, 0.13);
+  --grid-line: rgba(15, 23, 42, 0.085);
   --bg-card: #FFFFFF;
   --bg-card-solid: #FFFFFF;
   --bg-inner: #F8FAFC;
@@ -133,7 +133,7 @@
 [data-theme="light"][data-section="simulador"] {
   --bg-top: #ECF3DF;
   --bg-body: #F4F7F0;
-  --grid-line: rgba(77, 124, 15, 0.115);
+  --grid-line: rgba(15, 23, 42, 0.085);
   --bg-card: #FFFFFF;
   --bg-card-solid: #FFFFFF;
   --bg-inner: #F8FAF5;
@@ -1224,14 +1224,15 @@ sup.ref.is-active {
   min-width: 1.9rem;
 }
 
-/* Toggle ON / OFF rectangular táctico (borde completo sin corte diagonal) */
+/* Toggle ON / OFF biselado en esquina inferior derecha (sin línea diagonal en el corte) */
 .hud-toggle {
-  width: 54px;
-  height: 22px;
+  width: 56px;
+  height: 24px;
   background: var(--toggle-off-bg);
   border: 1px solid var(--border-coral);
   position: relative;
   cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
   overflow: hidden;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1239,12 +1240,12 @@ sup.ref.is-active {
 .hud-toggle::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: 3px;
+  left: 3px;
   width: 22px;
   height: 16px;
   background: var(--coral-text);
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, clip-path 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hud-toggle.on {
@@ -1256,6 +1257,7 @@ sup.ref.is-active {
 .hud-toggle.on::after {
   transform: translateX(26px);
   background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
   box-shadow: var(--glow-strength) var(--accent);
 }
 
