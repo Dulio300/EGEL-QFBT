@@ -2524,20 +2524,22 @@ sup.ref.is-active {
 
 .hub-controls-right {
   margin-left: auto;
-  justify-content: flex-end;
-  gap: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 100%;
 }
 
 .hub-search-wrap {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  flex: 0 1 230px;
-  width: 230px;
-  max-width: 280px;
+  width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-coral);
-  padding: 0.38rem 0.7rem;
+  padding: 0.42rem 0.75rem;
   clip-path: var(--clip-btn);
 }
 
@@ -2749,12 +2751,6 @@ sup.ref.is-active {
     grid-template-columns: 1fr;
   }
   .hub-controls-right {
-    width: 100%;
-    justify-content: flex-start;
-  }
-  .hub-search-wrap {
-    flex: 1 1 100%;
-    max-width: none;
     width: 100%;
   }
 }
