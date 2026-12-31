@@ -252,15 +252,17 @@
     bindEvents(tabs);
   }
 
-  function renderSubjectCard(sub, area) {
+  function renderSubjectCard(sub, area, idx = 0) {
     const isReady = sub.status === 'ready';
+    const isExtra = sub.type === 'extra';
     const progress = readCourseProgress(sub.courseId);
-    const pillCls = sub.type === 'extra' ? 'extra' : 'egel';
-    const pillText = sub.type === 'extra' ? 'EXTRA' : 'EGEL';
+    const pillCls = isExtra ? 'extra' : 'egel';
+    const pillText = isExtra ? 'EXTRA' : 'EGEL';
+    const slotCode = `${isExtra ? 'EXT' : 'MAT'}.${pad2(idx + 1)}`;
 
     let footLeft = isReady
-      ? '<span class="accent-text" style="font-weight:700;">ABRIR PLATAFORMA →</span>'
-      : '<span class="caption-text">EN PREPARACIÓN</span>';
+      ? '<span class="hub-sub-status is-ready">● ABRIR PLATAFORMA →</span>'
+      : '<span class="hub-sub-status is-pending">◇ EN PREPARACIÓN</span>';
 
     let footRight = '';
     if (progress?.bestScore) {
@@ -273,28 +275,41 @@
       footRight = `<span class="caption-text">${escapeHtml(area.folder)}/</span>`;
     }
 
+    const stateCls = isReady ? 'is-ready' : 'is-pending';
+    const typeCls = isExtra ? 'is-extra' : 'is-egel';
+
     const innerHtml = `
-      <div class="hub-sub-top">
-        <div class="hub-sub-id">
-          <div class="hub-sub-logo">${escapeHtml(sub.initials)}</div>
-          <div>
-            <div class="hub-sub-name">${escapeHtml(sub.name)}</div>
-            <div class="hub-sub-folder">${escapeHtml(area.folder)}/${escapeHtml(sub.courseId)}/</div>
+      <span class="hub-sub-spine" aria-hidden="true"></span>
+      <div class="hub-sub-content">
+        <div class="hub-sub-bar">
+          <span class="hub-sub-code">${escapeHtml(slotCode)} // ${escapeHtml(area.code)}</span>
+          <div class="hub-sub-bar-right">
+            <span class="hub-pill ${pillCls}">${pillText}</span>
+            <span class="hub-sub-corner-tri" aria-hidden="true"></span>
           </div>
         </div>
-        <span class="hub-pill ${pillCls}">${pillText}</span>
-      </div>
-      <p class="lab-caption" style="margin-top:0;">${escapeHtml(sub.note || '')}</p>
-      <div class="hub-sub-foot">
-        <span>${footLeft}</span>
-        <span>${footRight}</span>
+        <div class="hub-sub-body">
+          <div class="hub-sub-id">
+            <div class="hub-sub-logo">${escapeHtml(sub.initials)}</div>
+            <div class="hub-sub-titles">
+              <div class="hub-sub-name">${escapeHtml(sub.name)}</div>
+              <div class="hub-sub-folder">${escapeHtml(area.folder)}/${escapeHtml(sub.courseId)}/</div>
+            </div>
+          </div>
+          <p class="lab-caption hub-sub-note">${escapeHtml(sub.note || '')}</p>
+        </div>
+        <div class="hub-sub-foot">
+          <span>${footLeft}</span>
+          <span>${footRight}</span>
+        </div>
       </div>
     `;
 
-    if (isReady) {
-      return `<a class="hud-inner-card hub-subject-card is-ready" href="${escapeHtml(sub.url)}">${innerHtml}</a>`;
-    }
-    return `<div class="hud-inner-card hub-subject-card is-pending" title="Duplica plantilla/ dentro de ${escapeHtml(area.folder)}/${escapeHtml(sub.courseId)}/ y cámbiala a status: 'ready' en hub-data.js">${innerHtml}</div>`;
+    const cardHtml = isReady
+      ? `<a class="hub-subject-card ${stateCls} ${typeCls}" href="${escapeHtml(sub.url)}">${innerHtml}</a>`
+      : `<div class="hub-subject-card ${stateCls} ${typeCls}" title="Duplica plantilla/ dentro de ${escapeHtml(area.folder)}/${escapeHtml(sub.courseId)}/ y cámbiala a status: 'ready' en hub-data.js">${innerHtml}</div>`;
+
+    return `<div class="hub-subject-slot ${stateCls} ${typeCls}">${cardHtml}</div>`;
   }
 
   function renderAreaCatalog(area) {
@@ -320,7 +335,7 @@
           <span class="caption-text font-hud" style="font-size:0.7rem;">${egelList.length} MATERIAS · ${area.reactivos} REACTIVOS</span>
         </div>
         <div class="hub-subject-grid">
-          ${egelList.map((s) => renderSubjectCard(s, area)).join('')}
+          ${egelList.map((s, i) => renderSubjectCard(s, area, i)).join('')}
         </div>
       </div>
     ` : '';
@@ -335,7 +350,7 @@
           <span class="caption-text font-hud" style="font-size:0.7rem;">${extraList.length} MATERIAS COMPLEMENTARIAS</span>
         </div>
         <div class="hub-subject-grid">
-          ${extraList.map((s) => renderSubjectCard(s, area)).join('')}
+          ${extraList.map((s, i) => renderSubjectCard(s, area, i)).join('')}
         </div>
       </div>
     ` : '';
