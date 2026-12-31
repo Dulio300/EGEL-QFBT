@@ -981,7 +981,7 @@
           ? (areaHubHref
             ? `<div class="area-card-foot"><span class="caption-text">DEMO EN ${a.code}</span><a class="area-card-link" href="${escapeHtml(areaHubHref)}" data-area-hub-link="true">VER MATERIAS →</a></div>`
             : `<div class="area-card-foot"><span class="accent-text">VISTA DEMO ACTIVA</span></div>`)
-          : `<div class="area-card-foot"><span class="accent-text">ADAPTAR DEMO A ${a.code} →</span>${areaHubHref ? `<a class="area-card-link" href="${escapeHtml(areaHubHref)}" data-area-hub-link="true">MATERIAS ↗</a>` : ''}</div>`;
+          : `<div class="area-card-foot"><span class="accent-text">ADAPTAR DEMO</span>${areaHubHref ? `<a class="area-card-link" href="${escapeHtml(areaHubHref)}" data-area-hub-link="true">VER MATERIAS →</a>` : ''}</div>`;
 
         return `
           <div class="hud-inner-card area-card is-clickable ${isActive ? 'is-active-area' : ''}" data-preview-area="${code}" role="button" tabindex="0" aria-pressed="${isActive ? 'true' : 'false'}" title="Adaptar plantilla demo a ${escapeHtml(a.code)}">
@@ -997,7 +997,7 @@
             ${innerCard}
             <div class="area-card-foot">
               <span class="caption-text">PÁGINA PRINCIPAL</span>
-              <span class="accent-text">VER MATERIAS DE ${a.code} →</span>
+              <span class="accent-text">VER MATERIAS →</span>
             </div>
           </a>
         `;
@@ -1012,13 +1012,28 @@
 
     const jumpSections = course.sections.filter((s) => s.id !== 'portada');
     const jumpGridClass = jumpSections.length === 5 ? 'grid-5' : 'grid-3';
-    const jumpCardsHtml = jumpSections.map((s) => {
-      const colorVar = `var(--sec-${s.accentKey || s.id}, var(--accent))`;
+    const jumpCardsHtml = jumpSections.map((s, idx) => {
+      const toneCls = (s.accentKey === 'simulador' || s.id === 'simulador') ? 'is-sim' : 'is-cyan';
       return `
-        <button type="button" class="hud-inner-card quick-jump-card" data-jump="${escapeHtml(s.id)}" style="--jump-color:${colorVar};">
-          <span class="quick-jump-label">${escapeHtml(s.navLabel || s.label)}</span>
-          <p class="lab-caption" style="margin-top:0.35rem;">${escapeHtml(s.shortDesc || '')}</p>
-        </button>
+        <div class="quick-jump-slot ${toneCls}">
+          <button type="button" class="quick-jump-card ${toneCls}" data-jump="${escapeHtml(s.id)}">
+            <div class="qj-spine" aria-hidden="true">
+              <span class="qj-spine-slot"></span>
+              <span class="qj-spine-num">${pad2(idx + 1)}</span>
+            </div>
+            <div class="qj-panel">
+              <div class="qj-bar">
+                <span class="quick-jump-label">${escapeHtml(s.navLabel || s.label)}</span>
+              </div>
+              <div class="qj-body">
+                <p class="lab-caption qj-desc">${escapeHtml(s.shortDesc || '')}</p>
+              </div>
+              <div class="qj-foot">
+                <span>ABRIR →</span>
+              </div>
+            </div>
+          </button>
+        </div>
       `;
     }).join('');
 
