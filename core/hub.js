@@ -346,7 +346,6 @@
           <span class="hub-sub-code">${escapeHtml(slotCode)} // ${escapeHtml(area.code)}</span>
           <div class="hub-sub-bar-right">
             <span class="hub-pill ${pillCls}">${pillText}</span>
-            <span class="hub-sub-corner-tri" aria-hidden="true"></span>
           </div>
         </div>
         <div class="hub-sub-body">
