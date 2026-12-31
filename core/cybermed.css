@@ -168,43 +168,51 @@ html, body {
   overflow-x: clip;
 }
 
-/* ---------- BARRA DE SCROLL TÁCTICA (DINÁMICA SEGÚN COLOR DE SECCIÓN) ---------- */
+/* ---------- BARRA DE SCROLL TÁCTICA (REDONDEADA EN AMBOS EXTREMOS) ---------- */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-body);
-  border-left: 1px solid var(--border-coral);
+  background: rgba(148, 163, 184, 0.14);
+  border-radius: 999px;
+  margin: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--accent);
-  border-radius: 0;
-  border-left: 1px solid transparent;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
   transition: background-color 0.2s ease;
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--accent) 0%, var(--accent) 100%);
-  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.35);
+  background: var(--accent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-corner {
-  background: var(--bg-body);
+  background: transparent;
 }
 
 /* Fallback estándar únicamente para navegadores sin ::-webkit-scrollbar (ej. Firefox) */
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--accent) var(--bg-body);
+    scrollbar-color: var(--accent) transparent;
   }
 }
 
@@ -489,6 +497,14 @@ sup.ref.is-active {
   flex-wrap: wrap;
 }
 
+/* Uniformar altura exacta de todos los botones de Zona 1 */
+.hud-header-actions .hud-btn {
+  min-height: 38px;
+  padding: 0.54rem 1.2rem 0.64rem 0.98rem;
+  font-size: 0.72rem;
+  clip-path: var(--clip-btn-tactical);
+}
+
 /* Botón base Cyberdeck (extremo izquierdo escalonado + extremo derecho biselado, sin triángulo superior) */
 .hud-btn {
   position: relative;
@@ -501,9 +517,11 @@ sup.ref.is-active {
   font-family: var(--font-hud);
   font-size: 0.75rem;
   font-weight: 700;
+  line-height: 1.15;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.58rem 1.3rem 0.68rem 1.05rem;
+  min-height: 36px;
+  padding: 0.56rem 1.28rem 0.66rem 1.05rem;
   cursor: pointer;
   clip-path: var(--clip-btn-tactical);
   transition: background 0.16s ease, color 0.16s ease, box-shadow 0.18s ease, transform 0.14s ease, filter 0.18s ease;
@@ -536,7 +554,8 @@ sup.ref.is-active {
 
 .hud-btn-sm {
   font-size: 0.7rem;
-  padding: 0.44rem 1.02rem 0.56rem 0.86rem;
+  min-height: 32px;
+  padding: 0.42rem 1.02rem 0.54rem 0.86rem;
   clip-path: var(--clip-btn-tactical-sm);
 }
 
@@ -983,29 +1002,34 @@ sup.ref.is-active {
   left: 0;
   min-width: 280px;
   max-width: min(92vw, 380px);
-  max-height: 260px;
+  max-height: 215px;
+  overflow-x: hidden;
   overflow-y: auto;
   background: var(--bg-card-solid);
   border: 1px solid var(--accent);
   box-shadow: var(--shadow-popover);
   clip-path: var(--clip-btn);
-  padding: 0.35rem;
+  padding: 0.4rem;
   z-index: 80;
   display: none;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.topic-menu::after {
-  content: "";
-  position: absolute;
-  right: -4px;
-  bottom: 2.5px;
-  width: 15px;
-  height: 2px;
-  background: var(--accent);
-  transform: rotate(-45deg);
-  pointer-events: none;
+.topic-menu::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.topic-menu::-webkit-scrollbar-track {
+  margin: 8px 0;
+  border-radius: 999px;
+}
+
+.topic-menu::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
 }
 
 .topic-menu.open {
@@ -1059,47 +1083,71 @@ sup.ref.is-active {
   gap: 0.5rem;
 }
 
+/* Navegador de diapositivas / técnicas / casos / normas estilo SELECT PLATFORM en cian luminoso */
 .hud-stepper {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border: 1px solid var(--border-coral);
-  background: var(--bg-inner);
-  padding: 0.65rem 1.05rem;
-  clip-path: var(--clip-btn);
+  border: none;
+  padding: 0.62rem 1.15rem;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%, 0 10px);
   font-family: var(--font-hud);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--accent);
   font-weight: 700;
+  letter-spacing: 0.05em;
   width: 100%;
+  transition: background 0.18s ease, box-shadow 0.2s ease, color 0.16s ease;
 }
 
-.hud-stepper::after {
-  content: "";
-  position: absolute;
-  right: -4px;
-  bottom: 2.5px;
-  width: 15px;
-  height: 2px;
-  background: var(--border-coral);
-  transform: rotate(-45deg);
-  pointer-events: none;
+[data-theme="dark"] .hud-stepper {
+  background: linear-gradient(180deg, rgba(92, 225, 230, 0.24) 0%, rgba(12, 30, 38, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(92, 225, 230, 0.58), inset 0 0 18px rgba(92, 225, 230, 0.12);
+}
+
+[data-theme="light"] .hud-stepper {
+  background: linear-gradient(180deg, rgba(0, 139, 168, 0.22) 0%, rgba(0, 139, 168, 0.10) 100%);
+  color: #005C70;
+  box-shadow: inset 0 1px 0 rgba(0, 139, 168, 0.58), inset 0 0 0 1px rgba(0, 139, 168, 0.24);
+}
+
+[data-theme="dark"] .hud-stepper:hover {
+  background: linear-gradient(180deg, rgba(92, 225, 230, 0.44) 0%, rgba(22, 56, 70, 0.96) 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(190, 250, 252, 0.95), inset 0 0 26px rgba(92, 225, 230, 0.34);
+}
+
+[data-theme="light"] .hud-stepper:hover {
+  background: linear-gradient(180deg, rgba(0, 139, 168, 0.34) 0%, rgba(0, 139, 168, 0.20) 100%);
+  color: #003E4D;
+  box-shadow: inset 0 1px 0 rgba(0, 139, 168, 0.88), inset 0 0 0 1px rgba(0, 139, 168, 0.42);
 }
 
 .hud-stepper button {
   background: none;
   border: none;
-  color: var(--text-caption);
+  color: var(--accent);
+  opacity: 0.78;
   cursor: pointer;
   font-size: 1.18rem;
+  line-height: 1;
   padding: 0 0.35rem;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, opacity 0.15s ease, transform 0.14s ease;
+}
+
+.hud-stepper:hover button {
+  opacity: 1;
 }
 
 .hud-stepper button:hover {
-  color: var(--accent);
+  color: #FFFFFF;
+  transform: scale(1.14);
+}
+
+[data-theme="light"] .hud-stepper button:hover {
+  color: #003E4D;
 }
 
 .hud-progress {
@@ -1174,55 +1222,58 @@ sup.ref.is-active {
   min-width: 1.9rem;
 }
 
-/* Toggle ON / OFF biselado */
+/* Toggle ON / OFF biselado con borde diagonal cerrado y perilla biselada paralela */
 .hud-toggle {
-  width: 54px;
-  height: 22px;
+  width: 56px;
+  height: 24px;
   background: var(--toggle-off-bg);
   border: 1px solid var(--border-coral);
   position: relative;
   cursor: pointer;
-  clip-path: var(--clip-btn);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
   overflow: hidden;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hud-toggle::before {
   content: "";
   position: absolute;
-  right: -4px;
-  bottom: 2.5px;
-  width: 15px;
+  right: -3px;
+  bottom: 1.5px;
+  width: 12px;
   height: 2px;
   background: var(--border-coral);
   transform: rotate(-45deg);
   pointer-events: none;
+  z-index: 2;
   transition: background-color 0.2s ease;
+}
+
+.hud-toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 16px;
+  background: var(--coral-text);
+  transition: transform 0.2s ease, background-color 0.2s ease, clip-path 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hud-toggle.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 10px var(--accent-soft);
 }
 
 .hud-toggle.on::before {
   background: var(--accent);
 }
 
-.hud-toggle::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 22px;
-  height: 16px;
-  background: var(--coral-text);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.hud-toggle.on {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-
 .hud-toggle.on::after {
   transform: translateX(26px);
   background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
   box-shadow: var(--glow-strength) var(--accent);
 }
 
@@ -1865,7 +1916,16 @@ sup.ref.is-active {
    ========================================================================== */
 .table-scroll {
   overflow-x: auto;
+  padding-bottom: 0.45rem;
   -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  margin: 0 6px;
 }
 
 .hud-table {
@@ -2139,6 +2199,61 @@ sup.ref.is-active {
   background: var(--breach-volt);
   border-color: var(--breach-volt);
   color: var(--breach-ink);
+}
+
+/* Simulador: botones de Zona 1 y Zona 4.1 en color complementario Breach Turquesa/Cian */
+[data-theme="dark"][data-section="simulador"] .hud-header-actions .hud-btn,
+[data-theme="dark"][data-section="simulador"] .hud-section-head .hud-btn,
+[data-theme="dark"][data-section="simulador"] .hud-controls-bar .hud-btn,
+[data-theme="dark"][data-section="simulador"] .lab-toolbar .hud-btn {
+  background: linear-gradient(180deg, rgba(0, 229, 195, 0.22) 0%, rgba(9, 28, 28, 0.94) 100%);
+  color: var(--breach-cyan);
+  box-shadow: inset 0 1px 0 rgba(0, 229, 195, 0.48), inset 0 0 14px rgba(0, 229, 195, 0.12);
+}
+
+[data-theme="dark"][data-section="simulador"] .hud-header-actions .hud-btn:hover,
+[data-theme="dark"][data-section="simulador"] .hud-section-head .hud-btn:hover,
+[data-theme="dark"][data-section="simulador"] .hud-controls-bar .hud-btn:hover,
+[data-theme="dark"][data-section="simulador"] .lab-toolbar .hud-btn:hover {
+  background: linear-gradient(180deg, rgba(0, 229, 195, 0.46) 0%, rgba(16, 62, 58, 0.96) 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(160, 255, 240, 0.95), inset 0 0 24px rgba(0, 229, 195, 0.36);
+}
+
+[data-theme="dark"][data-section="simulador"] .hud-header-actions #themeToggle.hud-btn,
+[data-theme="dark"][data-section="simulador"] .hud-section-head .hud-btn.active,
+[data-theme="dark"][data-section="simulador"] .hud-controls-bar .hud-btn.active,
+[data-theme="dark"][data-section="simulador"] .lab-toolbar .hud-btn.active {
+  background: var(--breach-cyan);
+  color: #061816;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="light"][data-section="simulador"] .hud-header-actions .hud-btn,
+[data-theme="light"][data-section="simulador"] .hud-section-head .hud-btn,
+[data-theme="light"][data-section="simulador"] .hud-controls-bar .hud-btn,
+[data-theme="light"][data-section="simulador"] .lab-toolbar .hud-btn {
+  background: linear-gradient(180deg, rgba(8, 145, 178, 0.18) 0%, rgba(8, 145, 178, 0.09) 100%);
+  color: #0E7490;
+  box-shadow: inset 0 1px 0 rgba(8, 145, 178, 0.48), inset 0 0 0 1px rgba(8, 145, 178, 0.24);
+}
+
+[data-theme="light"][data-section="simulador"] .hud-header-actions .hud-btn:hover,
+[data-theme="light"][data-section="simulador"] .hud-section-head .hud-btn:hover,
+[data-theme="light"][data-section="simulador"] .hud-controls-bar .hud-btn:hover,
+[data-theme="light"][data-section="simulador"] .lab-toolbar .hud-btn:hover {
+  background: linear-gradient(180deg, rgba(8, 145, 178, 0.36) 0%, rgba(8, 145, 178, 0.22) 100%);
+  color: #083344;
+  box-shadow: inset 0 1px 0 rgba(8, 145, 178, 0.92), inset 0 0 14px rgba(8, 145, 178, 0.18), inset 0 0 0 1px rgba(8, 145, 178, 0.48);
+}
+
+[data-theme="light"][data-section="simulador"] .hud-header-actions #themeToggle.hud-btn,
+[data-theme="light"][data-section="simulador"] .hud-section-head .hud-btn.active,
+[data-theme="light"][data-section="simulador"] .hud-controls-bar .hud-btn.active,
+[data-theme="light"][data-section="simulador"] .lab-toolbar .hud-btn.active {
+  background: var(--breach-cyan);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 .quiz-flag-pill {
