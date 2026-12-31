@@ -184,17 +184,6 @@
       </button>
     `).join('');
 
-    const areaMenuOptionsHtml = DATA.areas.map((a) => {
-      const m = getAreaMetrics(a);
-      return `
-        <button type="button" class="topic-option" data-area-pick="${escapeHtml(a.id)}" role="option" aria-selected="false">
-          <span class="topic-option-code">${escapeHtml(a.code)} · ${a.reactivos} REACTIVOS</span>
-          <span class="topic-option-name">${escapeHtml(a.title)}</span>
-          <span class="topic-option-meta">${pad2(m.readyCount)}/${pad2(m.total)} MATERIAS ACTIVAS · VER APARTADO →</span>
-        </button>
-      `;
-    }).join('');
-
     root.innerHTML = `
       <!-- ZONA 1: CABECERA GLOBAL -->
       <header class="hud-header">
@@ -214,15 +203,6 @@
           </div>
 
           <div class="hud-header-actions">
-            <div class="topic-dropdown" id="hubAreasDropdown">
-              <button type="button" id="hubAreasTrigger" class="hud-btn hud-btn-sm hub-areas-trigger" aria-haspopup="listbox" aria-expanded="false" title="Ir directamente al apartado de materias de un área EGEL">
-                <span>ÁREAS DE ESTUDIO</span>
-                <span class="topic-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="topic-menu hub-areas-menu" id="hubAreasMenu" role="listbox" aria-label="Elegir área de estudio EGEL">
-                ${areaMenuOptionsHtml}
-              </div>
-            </div>
             <button type="button" id="themeToggle" class="hud-btn" aria-label="Cambiar tema">
               <span id="themeToggleIcon" aria-hidden="true">🌙</span>
               <span id="themeToggleLabel">CAMBIAR A TEMA OSCURO</span>
@@ -394,12 +374,6 @@
       }
     });
 
-    document.querySelectorAll('#hubAreasMenu [data-area-pick]').forEach((opt) => {
-      const isAct = opt.dataset.areaPick === state.activeTab;
-      opt.classList.toggle('active', isAct);
-      opt.setAttribute('aria-selected', isAct ? 'true' : 'false');
-    });
-
     document.querySelectorAll('[data-scope]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.scope === state.scopeFilter);
     });
@@ -504,42 +478,6 @@
       applyTheme(state.theme === 'light' ? 'dark' : 'light');
     });
 
-    const areasTrigger = document.getElementById('hubAreasTrigger');
-    const areasMenu = document.getElementById('hubAreasMenu');
-    const closeAreasMenu = () => {
-      if (!areasMenu || !areasTrigger) return;
-      areasMenu.classList.remove('open');
-      areasTrigger.setAttribute('aria-expanded', 'false');
-    };
-
-    if (areasTrigger && areasMenu) {
-      areasTrigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = areasMenu.classList.toggle('open');
-        areasTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen) {
-          areasMenu.style.left = 'auto';
-          areasMenu.style.right = '0';
-          const rect = areasMenu.getBoundingClientRect();
-          if (rect.left < 10) {
-            areasMenu.style.right = 'auto';
-            areasMenu.style.left = `${Math.round(10 - areasTrigger.getBoundingClientRect().left)}px`;
-          }
-        }
-      });
-
-      areasMenu.querySelectorAll('[data-area-pick]').forEach((opt) => {
-        opt.addEventListener('click', () => {
-          closeAreasMenu();
-          selectHubTab(opt.dataset.areaPick, { scrollTop: true });
-        });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('#hubAreasDropdown')) closeAreasMenu();
-      });
-    }
-
     document.querySelectorAll('#hubTabs .hud-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         selectHubTab(tab.dataset.hubTab);
@@ -570,10 +508,6 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeAreasMenu();
-        return;
-      }
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (!e.ctrlKey && !e.altKey && !e.metaKey) {
         const idx = parseInt(e.key, 10) - 1;
